@@ -1,0 +1,23 @@
+name: hello-miniflow
+vars:
+  who: world
+steps:
+  - id: echo
+    type: shell
+    name: Say hello
+    cmd: "echo 'hello {{who}}'"
+
+  - id: fetch
+    type: http_get
+    name: Fetch example.com
+    url: "https://example.com"
+    timeout_s: 20
+    continue_on_error: true
+
+  - id: note
+    type: write_file
+    name: Write a note
+    path: "note.txt"
+    content: |
+      ran at {{RUN_AT}}
+      hello {{who}}

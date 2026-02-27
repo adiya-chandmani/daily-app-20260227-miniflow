@@ -1,0 +1,8 @@
+[project]
+name = "miniflow"
+version = "0.1.0"
+description = "Tiny local-first YAML workflow runner (Daily App Builder)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
